@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_approval_request_form_inherit" model="ir.ui.view">
+        <field name="name">approval.request.form.inherit.delivered.department</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_deliver_department"
+                        type="object"
+                        string="Deliver to Department"
+                        class="btn-primary"
+                        groups="base.group_system"
+                        modifiers='{"invisible": [["request_status", "=", "delivered_department"]]}'
+                />
+            </xpath>
+
+            <xpath expr="//field[@widget='statusbar']" position="attributes">
+                <attribute name="statusbar_visible">
+                    new,submitted,approved,refused,delivered_department
+                </attribute>
+            </xpath>
+
+            <xpath expr="//header/button[not(@name='action_refuse')]" position="attributes">
+                <attribute name="modifiers">{'invisible': [['request_status','=','delivered_department']]}</attribute>
+            </xpath>
+
+            <xpath expr="//sheet" position="attributes">
+                <attribute name="modifiers">{'readonly': [['request_status','=','delivered_department']]}</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
